@@ -6,7 +6,7 @@ description: 按标签浏览文章。
 permalink: /tags/result.html
 ---
 <section class="archive-header">
-  <p class="section-kicker">标签</p>
+  <p class="section-kicker">TAGS</p>
   <h1 id="tag-result-title">标签结果</h1>
   <p id="tag-result-copy" class="archive-copy">正在加载所选标签的文章...</p>
 </section>

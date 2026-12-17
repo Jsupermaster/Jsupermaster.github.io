@@ -8,15 +8,9 @@ home_category: engineering-practice
 series: alveo-development
 tags:
   - FPGA
+  - Xilinx
   - Alveo
-  - XRT
-  - Vitis
-  - RTL
-  - AXI
-article_kicker: FPGA NOTE
-cover_image: /assets/images/alveo_u50/image-20260701223955214.png
-word_count: 约 10k 字
-read_time: 约 35 分钟
+  - Verilog
 ---
 
 ![Vitis RTL kernel and XRT contract cover](/assets/images/alveo_u50/image-20260701223955214.png)

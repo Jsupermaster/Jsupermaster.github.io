@@ -7,15 +7,8 @@ categories:
 home_category: study-notes
 tags:
   - GPU
-  - CUDA
-  - Heterogeneous Computing
-  - Parallel Computing
   - Computer Architecture
   - AI Accelerator
-article_kicker: CUDA SYSTEM NOTE
-cover_image: /assets/images/cuda_heterogeneous/cuda-gpu-architecture.png
-word_count: 约 10.4k 字
-read_time: 约 30 分钟
 ---
 
 # 异构计算系统的运行原理：以英伟达GPU CUDA生态为例

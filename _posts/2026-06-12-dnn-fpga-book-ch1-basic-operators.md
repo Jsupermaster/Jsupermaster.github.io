@@ -7,14 +7,9 @@ categories:
 home_category: reading-notes
 tags:
   - FPGA
-  - Deep Learning
   - DNN
-  - Neural Network
+  - AI Accelerator
   - Book Notes
-article_kicker: BOOK NOTE
-cover_image: /assets/images/dnn_fpga_book/cover.png
-word_count: 3.6k 字
-read_time: 约 12 分钟
 ---
 
 > 📖 **本书来源：**《深度神经网络FPGA设计与实现》，孙其功 等编著，西安电子科技大学出版社，2020年

@@ -8,15 +8,10 @@ home_category: paper-reading
 series: pim-paper-reading
 tags:
   - PIM/PNM
-  - NDP
   - GPU
-  - 3D Stacked Memory
+  - 3D Memory
   - ISCA
   - Paper Reading
-article_kicker: PIM NOTE
-cover_image: /assets/images/tom/image-20260907121823104.png
-word_count: 10.0k 字
-read_time: 约 27 分钟
 ---
 
 > 论文：Transparent Offloading and Mapping: Enabling Programmer-Transparent Near-Data Processing in GPU Systems (ISCA'16)

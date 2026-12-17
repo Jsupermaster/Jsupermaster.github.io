@@ -9,11 +9,7 @@ series: memory-and-systems
 tags:
   - Computer Architecture
   - DRAM
-  - Studing Note
-article_kicker: MEMORY NOTE
-cover_image: /assets/images/mem_study/image-20260411165806485.png
-word_count: 5.6k 字
-read_time: 约 19 分钟
+  - Study Notes
 ---
 
 > 参考文献：

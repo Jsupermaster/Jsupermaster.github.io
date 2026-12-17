@@ -9,14 +9,7 @@ series: chisel-and-scala-study
 tags:
   - Chisel
   - Scala
-  - 模式匹配
-  - 样例类
-  - 偏函数
-  - Option
-cover_image: /assets/images/chisel-scala/cover.jpg
-article_kicker: CHISEL NOTE
-word_count: 7.5k 字
-read_time: 约 22 分钟
+  - Study Notes
 ---
 
 > 📖 **本书来源：**《敏捷硬件开发语言Chisel与数字系统设计》，梁峰、吴斌、张国和、雷冰洁、雷绍充 编著，电子工业出版社，2022年

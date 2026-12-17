@@ -6,7 +6,7 @@ description: 关于本站作者。
 permalink: /about/index.html
 ---
 <section class="archive-header">
-  <p class="section-kicker">关于</p>
+  <p class="section-kicker">ABOUT</p>
   <h1>关于我</h1>
   <p class="archive-copy">个人背景、研究兴趣与当前关注方向。</p>
 </section>

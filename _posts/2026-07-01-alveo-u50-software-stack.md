@@ -8,15 +8,8 @@ home_category: engineering-practice
 series: alveo-development
 tags:
   - FPGA
-  - AMD
   - Xilinx
   - Alveo
-  - XRT
-  - Vitis
-article_kicker: FPGA NOTE
-cover_image: /assets/images/alveo_u50/image-20260701223955214.png
-word_count: 4.2k 字
-read_time: 约 14 分钟
 ---
 
 ![Alveo U50 software stack cover](/assets/images/alveo_u50/image-20260701223955214.png)

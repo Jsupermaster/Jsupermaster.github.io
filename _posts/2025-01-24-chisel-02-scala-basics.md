@@ -9,14 +9,7 @@ series: chisel-and-scala-study
 tags:
   - Chisel
   - Scala
-  - 开发环境
-  - 函数式编程
-  - 闭包
-  - 柯里化
-cover_image: /assets/images/chisel-scala/cover.jpg
-article_kicker: CHISEL NOTE
-word_count: 8.5k 字
-read_time: 约 25 分钟
+  - Study Notes
 ---
 
 > 📖 **本书来源：**《敏捷硬件开发语言Chisel与数字系统设计》，梁峰、吴斌、张国和、雷冰洁、雷绍充 编著，电子工业出版社，2022年

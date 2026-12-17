@@ -8,7 +8,7 @@ permalink: /tags/index.html
 {% assign sorted_tags = site.tags | sort %}
 
 <section class="archive-header">
-  <p class="section-kicker">标签</p>
+  <p class="section-kicker">TAGS</p>
   <h1>标签</h1>
   <p class="archive-copy">全部标签会根据现有文章自动归类，点击标签可查看相关文章。</p>
 </section>

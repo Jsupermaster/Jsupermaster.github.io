@@ -8,14 +8,10 @@ home_category: paper-reading
 series: pim-paper-reading
 tags:
   - PIM/PNM
-  - Neurocube
-  - HMC
+  - 3D Memory
+  - AI Accelerator
   - ISCA
   - Paper Reading
-article_kicker: PIM NOTE
-cover_image: /assets/images/neurocube/image-20260719181242810.png
-word_count: 10.0k 字
-read_time: 约 27 分钟
 ---
 
 > 论文：Neurocube: A Programmable Digital Neuromorphic Architecture with High-Density 3D Memory (ISCA'16)

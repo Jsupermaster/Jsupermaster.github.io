@@ -6,7 +6,7 @@ description: 搜索博客中的文章和页面。
 permalink: /search/index.html
 ---
 <section class="archive-header">
-  <p class="section-kicker">搜索</p>
+  <p class="section-kicker">SEARCH</p>
   <h1>站内搜索</h1>
   <p class="archive-copy">搜索博客中的文章与重要页面。</p>
 </section>

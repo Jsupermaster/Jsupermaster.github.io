@@ -8,15 +8,9 @@ home_category: engineering-practice
 series: alveo-development
 tags:
   - FPGA
+  - Xilinx
   - Alveo
-  - XRT
-  - Linux Kernel
-  - DKMS
-  - Debugging
-article_kicker: FPGA NOTE
-cover_image: /assets/images/alveo_u50/image-20260701223955214.png
-word_count: 约 12k 字
-read_time: 约 40 分钟
+  - Linux
 ---
 
 ![Alveo U50 XRT kernel 6.17 cover](/assets/images/alveo_u50/image-20260701223955214.png)

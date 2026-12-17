@@ -7,16 +7,8 @@ categories:
 home_category: essay-comments
 tags:
   - LLM
-  - Inference
-  - Hardware
-  - NPU
-  - ASIC
-  - KV Cache
-  - Attention
-article_kicker: AI HARDWARE NOTE
-cover_image: /assets/images/llm_inference_hardware_overview/llm-inference-hardware-hero.png
-word_count: 约 7k 字
-read_time: 约 24 分钟
+  - AI Accelerator
+  - Computer Architecture
 ---
 
 ## 摘要
