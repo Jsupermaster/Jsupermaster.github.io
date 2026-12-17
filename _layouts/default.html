@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ '/assets/styles.css?v=20261217a' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/styles.css?v=20261217b' | relative_url }}">
   <script>
     window.MathJax = {
       tex: {
@@ -65,6 +65,7 @@
           <span>{{ site.title }}</span>
         </a>
         <nav class="topnav" aria-label="主导航">
+          <span class="nav-glass-indicator" aria-hidden="true"></span>
           <a class="nav-link {% if page.nav == 'home' %}is-active{% endif %}" href="{{ '/' | relative_url }}">
             <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 2.4 10.8l1.2 1.5L5 11.2V20h5v-5h4v5h5v-8.8l1.4 1.1 1.2-1.5z"/></svg></span>
             <span>首页</span>
@@ -158,6 +159,82 @@
 
       syncTopbarHeight();
       window.addEventListener('resize', syncTopbarHeight);
+    })();
+  </script>
+  <script>
+    (() => {
+      const nav = document.querySelector('.topnav');
+      const indicator = nav?.querySelector('.nav-glass-indicator');
+      if (!nav || !indicator) return;
+
+      const items = Array.from(nav.querySelectorAll('.nav-link'));
+      const activeItem = nav.querySelector('.nav-link.is-active');
+      if (!items.length) return;
+
+      const moveTo = (target, animate = true) => {
+        if (!target) {
+          indicator.classList.remove('is-visible');
+          return;
+        }
+        const navRect = nav.getBoundingClientRect();
+        const itemRect = target.getBoundingClientRect();
+        if (!itemRect.width || !itemRect.height) return;
+
+        if (!animate) indicator.classList.add('is-instant');
+        indicator.style.width = `${itemRect.width}px`;
+        indicator.style.height = `${itemRect.height}px`;
+        indicator.style.transform = `translate3d(${itemRect.left - navRect.left}px, ${itemRect.top - navRect.top}px, 0)`;
+        indicator.classList.add('is-visible');
+        if (!animate) {
+          indicator.getBoundingClientRect();
+          indicator.classList.remove('is-instant');
+        }
+      };
+
+      const resetToActive = () => {
+        nav.classList.remove('is-hovering');
+        if (activeItem) {
+          moveTo(activeItem, true);
+        } else {
+          indicator.classList.remove('is-visible');
+        }
+      };
+
+      nav.classList.add('has-glass-indicator');
+      moveTo(activeItem, false);
+
+      items.forEach((item) => {
+        item.addEventListener('pointerenter', () => {
+          nav.classList.add('is-hovering');
+          moveTo(item, true);
+        });
+        item.addEventListener('focus', () => {
+          nav.classList.add('is-hovering');
+          moveTo(item, true);
+        });
+      });
+
+      nav.addEventListener('pointermove', (event) => {
+        const rect = indicator.getBoundingClientRect();
+        if (!rect.width) return;
+        const pct = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
+        indicator.style.setProperty('--glass-mx', `${pct.toFixed(1)}%`);
+      }, { passive: true });
+
+      nav.addEventListener('pointerleave', resetToActive);
+      nav.addEventListener('focusout', (event) => {
+        if (!nav.contains(event.relatedTarget)) resetToActive();
+      });
+
+      window.addEventListener('resize', () => moveTo(activeItem, false));
+      if (document.fonts?.ready) {
+        document.fonts.ready.then(() => moveTo(activeItem, false));
+      }
+    })();
+  </script>
+  <script>
+    (() => {
+      /* noop */
     })();
   </script>
   <script>

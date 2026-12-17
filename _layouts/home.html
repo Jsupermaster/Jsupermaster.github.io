@@ -19,10 +19,15 @@ layout: default
     <div class="home-hero-bar">
       <nav class="home-topic-links" aria-label="按内容类型浏览">
         <a href="{{ '/blog/PIM/index.html' | relative_url }}">论文阅读</a>
+        <span class="home-topic-sep" aria-hidden="true">/</span>
         <a href="{{ '/blog/AI_Accelerator/index.html' | relative_url }}">工程实践</a>
+        <span class="home-topic-sep" aria-hidden="true">/</span>
         <a href="{{ '/blog/Computer_Architecture/index.html' | relative_url }}">学习笔记</a>
+        <span class="home-topic-sep" aria-hidden="true">/</span>
         <a href="{{ '/blog/FPGA_Notes/index.html' | relative_url }}">读书笔记</a>
+        <span class="home-topic-sep" aria-hidden="true">/</span>
         <a href="{{ '/blog/Latest_Work/index.html' | relative_url }}">我的工作</a>
+        <span class="home-topic-sep" aria-hidden="true">/</span>
         <a href="{{ '/blog/Essay_Comments/index.html' | relative_url }}">随笔评论</a>
       </nav>
       <div class="home-stats-row" role="group" aria-label="站点统计">
@@ -33,18 +38,6 @@ layout: default
     </div>
   </div>
 </section>
-
-{% if page.author_bio or page.about_text %}
-<section class="home-author-strip" aria-label="作者简介">
-  <div class="home-author-strip-inner">
-    <div class="home-author-identity">
-      {% if page.author_name %}<strong class="home-author-name">{{ page.author_name }}</strong><span class="home-author-sep" aria-hidden="true">|</span>{% endif %}
-      <p class="home-author-bio">{{ page.author_bio | default: page.about_text }}</p>
-    </div>
-    <a class="home-author-more" href="{{ '/about/index.html' | relative_url }}">关于作者 <span aria-hidden="true">→</span></a>
-  </div>
-</section>
-{% endif %}
 
 <div id="home-content" class="home-content">
   <div class="home-content-inner">
