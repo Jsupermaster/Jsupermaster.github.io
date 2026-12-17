@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ '/assets/styles.css?v=20261112c' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/styles.css?v=20261217a' | relative_url }}">
   <script>
     window.MathJax = {
       tex: {
@@ -57,7 +57,7 @@
   </script>
 </head>
 <body class="{% if page.hero_background or page.cover_image %}has-immersive-hero{% endif %}">
-  <div class="site-shell">
+  <div id="top" class="site-shell">
     <header class="topbar{% if page.hero_background or page.cover_image %} topbar-immersive{% endif %}">
       <div class="topbar-inner">
         <a class="site-title" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} 首页">
@@ -95,6 +95,16 @@
     <main class="page-layout">
       {{ content }}
     </main>
+    <footer class="site-footer" aria-label="页脚">
+      <div class="site-footer-inner">
+        <p class="site-footer-copy">&copy; {{ site.time | date: "%Y" }} {{ site.title }} · 贾宇童的个人博客</p>
+        <div class="site-footer-links">
+          <a href="https://github.com/Jsupermaster" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="{{ '/about/index.html' | relative_url }}">关于</a>
+          <a class="site-footer-top" href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </footer>
   </div>
   <div id="search-modal" class="search-modal" hidden>
     <div class="search-backdrop" data-close-search="true"></div>

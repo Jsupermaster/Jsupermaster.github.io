@@ -3,19 +3,20 @@ layout: default
 ---
 {% assign featured_post = site.posts.first %}
 {% assign featured_summary = featured_post.description | default: featured_post.excerpt %}
+{% assign categories_page = site.pages | where: "permalink", "/categories/index.html" | first %}
+{% assign collection_count = categories_page.collections | size %}
 
-<section class="home-hero" style="background-image: linear-gradient(90deg, rgba(9, 18, 29, 0.68) 0%, rgba(9, 18, 29, 0.55) 58%, rgba(9, 18, 29, 0.42) 100%), url('{{ page.hero_background | relative_url }}');" aria-labelledby="home-title">
+<section class="home-hero" style="background-image: linear-gradient(180deg, rgba(9, 18, 29, 0.34) 0%, rgba(9, 18, 29, 0.54) 55%, rgba(9, 18, 29, 0.84) 100%), linear-gradient(90deg, rgba(9, 18, 29, 0.56) 0%, rgba(9, 18, 29, 0.24) 65%, rgba(9, 18, 29, 0.14) 100%), url('{{ page.hero_background | relative_url }}');" aria-labelledby="home-title">
   <div class="home-hero-inner">
     <div class="home-hero-main">
+      {% if page.hero_kicker or page.hero_subtitle_en %}
+      <p class="home-hero-kicker">{{ page.hero_kicker | default: page.hero_subtitle_en }}</p>
+      {% endif %}
       <h1 id="home-title">{{ page.hero_title }}</h1>
-      <p class="home-hero-title-en">{{ page.hero_title_en }}</p>
       <p class="home-hero-copy">{{ page.hero_subtitle }}</p>
-      <p class="home-hero-en">{{ page.hero_subtitle_en }}</p>
-      <div class="home-stats-row" role="group" aria-label="站点统计">
-        <span><strong>{{ site.posts | size }}</strong> 篇文章</span>
-        <span><strong id="busuanzi_value_site_uv" aria-live="polite" aria-atomic="true">—</strong> 位访客</span>
-        <span><strong id="busuanzi_value_site_pv" aria-live="polite" aria-atomic="true">—</strong> 次浏览</span>
-      </div>
+      <a class="home-browse-link" href="#home-content">从最新文章开始 <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="home-hero-bar">
       <nav class="home-topic-links" aria-label="按内容类型浏览">
         <a href="{{ '/blog/PIM/index.html' | relative_url }}">论文阅读</a>
         <a href="{{ '/blog/AI_Accelerator/index.html' | relative_url }}">工程实践</a>
@@ -24,10 +25,26 @@ layout: default
         <a href="{{ '/blog/Latest_Work/index.html' | relative_url }}">我的工作</a>
         <a href="{{ '/blog/Essay_Comments/index.html' | relative_url }}">随笔评论</a>
       </nav>
-      <a class="home-browse-link" href="#home-content">从最新文章开始 <span aria-hidden="true">↓</span></a>
+      <div class="home-stats-row" role="group" aria-label="站点统计">
+        <span><strong>{{ site.posts | size }}</strong> 篇</span>
+        <span><strong id="busuanzi_value_site_uv" aria-live="polite" aria-atomic="true">—</strong> 访客</span>
+        <span><strong id="busuanzi_value_site_pv" aria-live="polite" aria-atomic="true">—</strong> 浏览</span>
+      </div>
     </div>
   </div>
 </section>
+
+{% if page.author_bio or page.about_text %}
+<section class="home-author-strip" aria-label="作者简介">
+  <div class="home-author-strip-inner">
+    <div class="home-author-identity">
+      {% if page.author_name %}<strong class="home-author-name">{{ page.author_name }}</strong><span class="home-author-sep" aria-hidden="true">|</span>{% endif %}
+      <p class="home-author-bio">{{ page.author_bio | default: page.about_text }}</p>
+    </div>
+    <a class="home-author-more" href="{{ '/about/index.html' | relative_url }}">关于作者 <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+{% endif %}
 
 <div id="home-content" class="home-content">
   <div class="home-content-inner">
@@ -35,9 +52,13 @@ layout: default
       <div class="home-featured-layout">
         <div class="home-featured-copy">
           <div class="home-featured-meta">
+            <span class="home-featured-badge">最新</span>
             <time datetime="{{ featured_post.date | date_to_xmlschema }}">{{ featured_post.date | date: "%Y-%m-%d" }}</time>
             {% if featured_post.categories.size > 0 %}
             <a href="{{ '/categories/index.html' | relative_url }}">{{ featured_post.categories | join: " / " }}</a>
+            {% endif %}
+            {% if featured_post.read_time %}
+            <span class="home-meta-readtime">{{ featured_post.read_time }}</span>
             {% endif %}
           </div>
           <h2 id="home-featured-title"><a href="{{ featured_post.url | relative_url }}">{{ featured_post.title }}</a></h2>
@@ -77,14 +98,19 @@ layout: default
         <div>
           <h2 id="home-topic-title">发现更多主题</h2>
         </div>
+        <a href="{{ '/blog/index.html?view=all' | relative_url }}">浏览全部 {{ site.posts | size }} 篇文章 <span aria-hidden="true">→</span></a>
       </div>
       <div class="home-topic-list">
-        <a href="{{ '/categories/index.html' | relative_url }}"><span>合集</span><span>沿同一主题连续阅读文章系列</span><span aria-hidden="true">↗</span></a>
-        <a href="{{ '/tags/index.html' | relative_url }}"><span>标签</span><span>跨分类浏览相同技术关键词</span><span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="home-topic-all">
-        <h2>更多文章</h2>
-        <a href="{{ '/blog/index.html?view=all' | relative_url }}">浏览全部文章 <span aria-hidden="true">→</span></a>
+        <a href="{{ '/categories/index.html' | relative_url }}">
+          <span class="home-topic-item-title">合集{% if collection_count > 0 %}<small>{{ collection_count }} 个专题</small>{% endif %}</span>
+          <span class="home-topic-item-desc">沿同一主题连续阅读文章系列</span>
+          <span class="home-topic-item-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="{{ '/tags/index.html' | relative_url }}">
+          <span class="home-topic-item-title">标签<small>{{ site.tags | size }} 个关键词</small></span>
+          <span class="home-topic-item-desc">跨分类浏览相同技术关键词</span>
+          <span class="home-topic-item-arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
     </nav>
 
@@ -92,6 +118,35 @@ layout: default
       <div class="home-section-heading home-feed-heading">
         <h2 id="home-feed-title">热门文章</h2>
         <span>按累计浏览量排序</span>
+      </div>
+      <div class="home-feed-skeleton" aria-hidden="true">
+        <div class="home-skeleton-row">
+          <div class="home-skeleton-rank"></div>
+          <div class="home-skeleton-lines">
+            <span class="w-40"></span>
+            <span class="w-85"></span>
+            <span class="w-65"></span>
+          </div>
+          <div class="home-skeleton-thumb"></div>
+        </div>
+        <div class="home-skeleton-row">
+          <div class="home-skeleton-rank"></div>
+          <div class="home-skeleton-lines">
+            <span class="w-40"></span>
+            <span class="w-80"></span>
+            <span class="w-60"></span>
+          </div>
+          <div class="home-skeleton-thumb"></div>
+        </div>
+        <div class="home-skeleton-row">
+          <div class="home-skeleton-rank"></div>
+          <div class="home-skeleton-lines">
+            <span class="w-35"></span>
+            <span class="w-85"></span>
+            <span class="w-55"></span>
+          </div>
+          <div class="home-skeleton-thumb"></div>
+        </div>
       </div>
       <div class="home-post-list">
         {% for post in site.posts %}
@@ -101,6 +156,7 @@ layout: default
             <div class="feed-meta">
               <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
               {% if post.categories.size > 0 %}<span>{{ post.categories | join: " / " }}</span>{% endif %}
+              {% if post.read_time %}<span class="home-meta-readtime">{{ post.read_time }}</span>{% endif %}
             </div>
             <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
             <p class="feed-excerpt">{{ post_summary | strip_html | strip_newlines }}</p>
@@ -127,6 +183,7 @@ layout: default
   (() => {
     const feed = document.querySelector('.home-feed[data-api]');
     const list = feed?.querySelector('.home-post-list');
+    const skeleton = feed?.querySelector('.home-feed-skeleton');
     const status = feed?.querySelector('.home-feed-status');
     const retry = feed?.querySelector('.home-feed-retry');
     const cards = Array.from(feed?.querySelectorAll('[data-post-path]') || []);
@@ -145,14 +202,16 @@ layout: default
 
       list.replaceChildren();
       ranked.slice(0, 10).forEach(({ card, views }, index) => {
+        const rankLabel = String(index + 1).padStart(2, '0');
         card.hidden = false;
         card.dataset.viewRank = String(index + 1);
         card.querySelector('.home-feed-copy').insertAdjacentHTML('afterbegin',
-          `<span class="home-feed-rank" aria-label="第 ${index + 1} 名">${index + 1}</span>`);
+          `<span class="home-feed-rank" aria-label="第 ${index + 1} 名">${rankLabel}</span>`);
         card.querySelector('.feed-meta').insertAdjacentHTML('beforeend',
           `<span class="home-feed-views">${views.toLocaleString('zh-CN')} 次浏览</span>`);
         list.append(card);
       });
+      if (skeleton) skeleton.hidden = true;
       status.hidden = true;
       retry.hidden = true;
     };
@@ -164,6 +223,7 @@ layout: default
         card.querySelector('.home-feed-views')?.remove();
       });
       retry.hidden = true;
+      if (skeleton) skeleton.hidden = false;
       status.hidden = false;
       status.textContent = '正在统计文章浏览量…';
 
@@ -210,6 +270,7 @@ layout: default
           card.hidden = false;
           list.append(card);
         });
+        if (skeleton) skeleton.hidden = true;
         status.textContent = '浏览量排行榜暂时无法加载，以下显示最新文章。';
         retry.hidden = false;
       }
