@@ -8,7 +8,7 @@ home_category: reading-notes
 series: fpga-8051-softcore-design
 tags:
   - FPGA
-  - 8051
+  - "8051"
   - Verilog
   - Book Notes
 ---
