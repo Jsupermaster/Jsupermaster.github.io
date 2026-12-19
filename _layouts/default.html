@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ '/assets/styles.css?v=20261219g' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/styles.css?v=20261219h' | relative_url }}">
   <script>
     window.MathJax = {
       tex: {
@@ -57,15 +57,6 @@
   </script>
 </head>
 <body class="{% if page.hero_background or page.cover_image %}has-immersive-hero{% endif %}">
-  <svg class="liquid-glass-svg" aria-hidden="true" width="0" height="0">
-    <defs>
-      <filter id="liquid-glass-refract" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feImage id="liquid-glass-map" x="0%" y="0%" width="100%" height="100%" preserveAspectRatio="none" result="dispMap" />
-        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="20" xChannelSelector="R" yChannelSelector="G" result="refracted" />
-        <feGaussianBlur in="refracted" stdDeviation="0.45" />
-      </filter>
-    </defs>
-  </svg>
   <div id="top" class="site-shell">
     <header class="topbar{% if page.hero_background or page.cover_image %} topbar-immersive{% endif %}">
       <div class="topbar-inner">
@@ -192,12 +183,11 @@
         }
         const navRect = nav.getBoundingClientRect();
         const itemRect = target.getBoundingClientRect();
-        if (!itemRect.width || !itemRect.height) return;
+        if (!itemRect.width) return;
 
         if (!animate) indicator.classList.add('is-instant');
         indicator.style.width = `${itemRect.width}px`;
-        indicator.style.height = `${itemRect.height}px`;
-        indicator.style.transform = `translate3d(${itemRect.left - navRect.left}px, ${itemRect.top - navRect.top}px, 0)`;
+        indicator.style.transform = `translate3d(${itemRect.left - navRect.left}px, 0, 0)`;
         indicator.classList.add('is-visible');
         if (!animate) {
           indicator.getBoundingClientRect();
@@ -231,13 +221,6 @@
         });
       });
 
-      nav.addEventListener('pointermove', (event) => {
-        const rect = indicator.getBoundingClientRect();
-        if (!rect.width) return;
-        const pct = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
-        indicator.style.setProperty('--glass-mx', `${pct.toFixed(1)}%`);
-      }, { passive: true });
-
       nav.addEventListener('pointerleave', resetToActive);
       nav.addEventListener('focusout', (event) => {
         if (!nav.contains(event.relatedTarget)) resetToActive();
@@ -247,76 +230,6 @@
       window.addEventListener('resize', () => moveTo(getTargetActive(), false));
       if (document.fonts?.ready) {
         document.fonts.ready.then(() => moveTo(getTargetActive(), false));
-      }
-    })();
-  </script>
-  <script>
-    (() => {
-      /* Generate optical convex-rim displacement map for desktop Chromium Liquid Glass */
-      const mapEl = document.getElementById('liquid-glass-map');
-      const isDesktopChromium = ('chrome' in window)
-        && window.CSS?.supports?.('backdrop-filter', 'blur(1px)')
-        && window.matchMedia?.('(pointer: fine)').matches
-        && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-
-      if (mapEl && isDesktopChromium) {
-        try {
-          const w = 512;
-          const h = 64;
-          const canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          if (ctx) {
-            const imgData = ctx.createImageData(w, h);
-            const data = imgData.data;
-            const halfW = w / 2;
-            const halfH = h / 2;
-            const radius = 18;
-            const bevel = 11;
-
-            const sdf = (px, py) => {
-              const qx = Math.abs(px - halfW) - (halfW - radius);
-              const qy = Math.abs(py - halfH) - (halfH - radius);
-              return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - radius;
-            };
-
-            for (let y = 0; y < h; y++) {
-              for (let x = 0; x < w; x++) {
-                const idx = (y * w + x) * 4;
-                const d = sdf(x + 0.5, y + 0.5);
-                let r = 128;
-                let g = 128;
-
-                if (d < 0 && d > -bevel) {
-                  const eps = 0.75;
-                  const gx = sdf(x + 0.5 + eps, y + 0.5) - sdf(x + 0.5 - eps, y + 0.5);
-                  const gy = sdf(x + 0.5, y + 0.5 + eps) - sdf(x + 0.5, y + 0.5 - eps);
-                  const len = Math.hypot(gx, gy) || 1;
-                  const nx = gx / len;
-                  const ny = gy / len;
-                  const t = 1 - (-d / bevel);
-                  const strength = Math.pow(t, 2.1);
-                  r = Math.round(128 - nx * strength * 118);
-                  g = Math.round(128 - ny * strength * 118);
-                }
-
-                data[idx] = Math.max(0, Math.min(255, r));
-                data[idx + 1] = Math.max(0, Math.min(255, g));
-                data[idx + 2] = 128;
-                data[idx + 3] = 255;
-              }
-            }
-
-            ctx.putImageData(imgData, 0, 0);
-            const url = canvas.toDataURL('image/png');
-            mapEl.setAttribute('href', url);
-            mapEl.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', url);
-            document.documentElement.classList.add('has-svg-liquid-glass');
-          }
-        } catch {
-          /* Fall back cleanly to pure CSS frosted liquid glass */
-        }
       }
     })();
   </script>
