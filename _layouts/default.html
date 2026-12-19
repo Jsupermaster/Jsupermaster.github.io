@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ '/assets/styles.css?v=20261219b' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/styles.css?v=20261219c' | relative_url }}">
   <script>
     window.MathJax = {
       tex: {
@@ -252,7 +252,7 @@
 
       if (mapEl && isDesktopChromium) {
         try {
-          const w = 256;
+          const w = 512;
           const h = 64;
           const canvas = document.createElement('canvas');
           canvas.width = w;
@@ -265,7 +265,7 @@
             const halfH = h / 2;
             const radius = halfH;
             const innerHalfW = halfW - radius;
-            const bevel = 13;
+            const bevel = 14;
 
             const sdf = (px, py) => {
               const ax = Math.max(Math.abs(px - halfW) - innerHalfW, 0);
