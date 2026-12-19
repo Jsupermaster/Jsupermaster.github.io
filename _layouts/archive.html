@@ -2,46 +2,54 @@
 layout: default
 ---
 <section class="archive-header">
-  <p class="section-kicker">{{ page.hero_kicker }}</p>
-  <h1>{{ page.hero_title }}</h1>
-  <p class="archive-copy">{{ page.hero_subtitle }}</p>
+  <div class="archive-header-row">
+    <div class="archive-header-main">
+      <p class="section-kicker">{{ page.hero_kicker | default: "CATEGORY" }}</p>
+      <h1>{{ page.hero_title }}</h1>
+      <p class="archive-copy">{{ page.hero_subtitle }}</p>
+    </div>
+    <div class="archive-header-stats" aria-label="分类统计">
+      <span><strong>{{ site.posts | size }}</strong> 篇文章</span>
+    </div>
+  </div>
 </section>
 
 {% if page.archive_filters %}
-<section class="panel-block archive-filter-panel">
-  <div class="panel-heading">
-    <h3>按内容类型筛选</h3>
-    <span>单选切换</span>
-  </div>
-  <div class="home-filter-bar" role="tablist" aria-label="分类页文章筛选">
-    {% for item in page.archive_filters %}
-    <button
-      class="home-filter-button{% if forloop.first %} is-active{% endif %}"
-      type="button"
-      data-archive-filter="{{ item.value }}"
-      role="tab"
-      aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
-    >
-      {{ item.label }}
-    </button>
-    {% endfor %}
-  </div>
-</section>
+<div class="archive-filter-strip" role="tablist" aria-label="分类页文章筛选">
+  {% for item in page.archive_filters %}
+  {% if item.value == "all" %}
+    {% assign filter_count = site.posts | size %}
+  {% else %}
+    {% assign filter_count = site.posts | where: "home_category", item.value | size %}
+  {% endif %}
+  <button
+    class="archive-filter-tab{% if forloop.first %} is-active{% endif %}"
+    type="button"
+    data-archive-filter="{{ item.value }}"
+    role="tab"
+    aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+  >
+    <span>{{ item.label }}</span>
+    <span class="archive-filter-count">{{ filter_count }}</span>
+  </button>
+  {% endfor %}
+</div>
 {% endif %}
 
-<div class="archive-list{% if page.archive_filters %} archive-list-with-filter{% endif %}">
+<div class="archive-list">
   {% for post in site.posts %}
-  <article class="feed-card home-feed-card archive-feed-card{% if post.cover_image %}{% else %} archive-feed-card-no-cover{% endif %}" data-archive-category="{{ post.home_category | default: 'all' }}">
+  <article class="home-feed-card archive-feed-card{% unless post.cover_image %} archive-feed-card-no-cover{% endunless %}" data-archive-category="{{ post.home_category | default: 'all' }}">
     {% assign post_summary = post.description | default: post.excerpt %}
     <div class="home-feed-copy archive-feed-copy">
       <div class="feed-meta">
         <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
         {% if post.categories.size > 0 %}<span>{{ post.categories | join: " / " }}</span>{% endif %}
+        {% if post.read_time %}<span class="home-meta-readtime">{{ post.read_time }}</span>{% endif %}
       </div>
       <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
       <p class="feed-excerpt">{{ post_summary | strip_html | strip_newlines }}</p>
       <div class="home-feed-tags">
-        {% for tag in post.tags limit: 3 %}<span>#{{ tag }}</span>{% endfor %}
+        {% for tag in post.tags limit: 3 %}<a class="inline-tag-link" href="{{ '/tags/index.html' | relative_url }}?tag={{ tag | uri_escape }}">#{{ tag }}</a>{% endfor %}
         <a class="home-read-link" href="{{ post.url | relative_url }}">阅读全文 <span aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -54,6 +62,8 @@ layout: default
   {% endfor %}
 </div>
 
+<p id="archive-empty" class="editorial-empty" hidden>当前分类下暂时还没有文章。</p>
+
 <nav id="archive-pagination" class="archive-pagination" aria-label="分类页分页"></nav>
 
 {% if page.archive_filters %}
@@ -62,10 +72,12 @@ layout: default
     const buttons = Array.from(document.querySelectorAll('[data-archive-filter]'));
     const cards = Array.from(document.querySelectorAll('[data-archive-category]'));
     const pagination = document.getElementById('archive-pagination');
+    const emptyState = document.getElementById('archive-empty');
     if (!buttons.length || !cards.length || !pagination) return;
 
     const PAGE_SIZE = 10;
-    let showAllPosts = new URLSearchParams(window.location.search).get('view') === 'all';
+    const params = new URLSearchParams(window.location.search);
+    let showAllPosts = params.get('view') === 'all';
     let activeFilter = 'all';
     let currentPage = 1;
 
@@ -84,21 +96,19 @@ layout: default
       const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
       pagination.hidden = false;
       pagination.innerHTML = `
-        <div class="archive-pagination-shell">
-          <button class="archive-page-button archive-page-arrow" type="button" data-page-nav="prev" aria-label="上一页" title="上一页" ${currentPage === 1 ? 'disabled' : ''}>‹</button>
-          <div class="archive-page-list">
+        <div class="editorial-pagination">
+          <button class="editorial-page-btn" type="button" data-page-nav="prev" aria-label="上一页" ${currentPage === 1 ? 'disabled' : ''}>← 上一页</button>
+          <div class="editorial-page-nums">
             ${pages.map((page) => `
               <button
-                class="archive-page-button${page === currentPage ? ' is-active' : ''}"
+                class="editorial-page-num${page === currentPage ? ' is-active' : ''}"
                 type="button"
                 data-page-number="${page}"
                 aria-current="${page === currentPage ? 'page' : 'false'}"
-              >
-                ${page}
-              </button>
+              >${page}</button>
             `).join('')}
           </div>
-          <button class="archive-page-button archive-page-arrow" type="button" data-page-nav="next" aria-label="下一页" title="下一页" ${currentPage === totalPages ? 'disabled' : ''}>›</button>
+          <button class="editorial-page-btn" type="button" data-page-nav="next" aria-label="下一页" ${currentPage === totalPages ? 'disabled' : ''}>下一页 →</button>
         </div>
       `;
 
@@ -106,6 +116,7 @@ layout: default
         button.addEventListener('click', () => {
           currentPage = Number(button.dataset.pageNumber || '1');
           updateView();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       });
 
@@ -116,6 +127,7 @@ layout: default
           if (currentPage > 1) {
             currentPage -= 1;
             updateView();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
           }
         });
       }
@@ -124,6 +136,7 @@ layout: default
           if (currentPage < totalPages) {
             currentPage += 1;
             updateView();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
           }
         });
       }
@@ -131,6 +144,7 @@ layout: default
 
     const updateView = () => {
       const filteredCards = getFilteredCards(activeFilter);
+      if (emptyState) emptyState.hidden = filteredCards.length > 0;
 
       if (showAllPosts && activeFilter === 'all') {
         cards.forEach((card) => {
@@ -175,7 +189,12 @@ layout: default
       button.addEventListener('click', () => applyFilter(button.dataset.archiveFilter || 'all'));
     });
 
-    applyFilter('all');
+    const initialCat = params.get('category');
+    if (initialCat && buttons.some(b => b.dataset.archiveFilter === initialCat)) {
+      applyFilter(initialCat);
+    } else {
+      applyFilter('all');
+    }
   })();
 </script>
 {% endif %}

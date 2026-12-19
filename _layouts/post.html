@@ -94,7 +94,7 @@ layout: default
       <span class="post-tags-label">标签</span>
       <div class="post-tags-list">
         {% for tag in page.tags %}
-        <a class="post-tag-pill" href="{{ '/tags/result.html' | relative_url }}?tag={{ tag | uri_escape }}">#{{ tag }}</a>
+        <a class="post-tag-pill" href="{{ '/tags/index.html' | relative_url }}?tag={{ tag | uri_escape }}">#{{ tag }}</a>
         {% endfor %}
       </div>
     </div>

@@ -18,6 +18,7 @@ permalink: /tag-index.json
             "title": {{ post.title | jsonify }},
             "url": {{ post.url | relative_url | jsonify }},
             "date": {{ post.date | date: "%Y-%m-%d" | jsonify }},
+            "read_time": {{ post.read_time | default: "" | jsonify }},
             "categories": {{ post.categories | jsonify }},
             "tags": {{ post.tags | jsonify }},
             "cover_image": {{ post.cover_image | relative_url | jsonify }},

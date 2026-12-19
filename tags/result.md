@@ -6,19 +6,20 @@ description: 按标签浏览文章。
 permalink: /tags/result.html
 ---
 <section class="archive-header">
-  <p class="section-kicker">TAGS</p>
-  <h1 id="tag-result-title">标签结果</h1>
-  <p id="tag-result-copy" class="archive-copy">正在加载所选标签的文章...</p>
-</section>
-
-<section class="panel-block search-panel">
-  <div class="panel-heading">
-    <h3>标签概览</h3>
-    <span id="tag-result-count">准备中...</span>
+  <div class="archive-header-row">
+    <div class="archive-header-main">
+      <p class="section-kicker">TAGS</p>
+      <h1 id="tag-result-title">标签结果</h1>
+      <p id="tag-result-copy" class="archive-copy">正在加载所选标签的文章...</p>
+    </div>
+    <div class="archive-header-stats">
+      <span id="tag-result-count">准备中…</span>
+      <a class="archive-header-back" href="{{ '/tags/index.html' | relative_url }}">← 返回全部标签</a>
+    </div>
   </div>
-  <div id="tag-result-state" class="search-results"></div>
 </section>
 
+<div id="tag-result-state"></div>
 <div id="tag-result-list" class="archive-list"></div>
 
 <script>
@@ -33,52 +34,59 @@ permalink: /tags/result.html
     const params = new URLSearchParams(window.location.search);
     const selectedTag = params.get('tag');
 
-    const tagHref = (tag) => `{{ '/tags/result.html' | relative_url }}?tag=${encodeURIComponent(tag)}`;
+    const escapeHtml = (str) => String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+    const tagHref = (tag) => `{{ '/tags/index.html' | relative_url }}?tag=${encodeURIComponent(tag)}`;
 
     const renderEmpty = (message, summary) => {
       title.textContent = '标签结果';
       copy.textContent = summary;
       count.textContent = '0 篇文章';
-      state.innerHTML = `<p class="search-empty">${message}</p>`;
+      state.innerHTML = `<p class="editorial-empty">${escapeHtml(message)}</p>`;
       list.innerHTML = '';
     };
 
     const renderPosts = (tagInfo) => {
-      document.title = `标签：${tagInfo.name} | {{ site.title }}`;
+      document.title = `#${tagInfo.name} | {{ site.title }}`;
       title.textContent = `#${tagInfo.name}`;
-      copy.textContent = `当前展示标签 ${tagInfo.name} 下的全部文章。`;
-      count.textContent = `${tagInfo.count} 篇文章`;
-      state.innerHTML = `
-        <div class="panel-heading">
-          <h3>当前标签</h3>
-          <span><a class="read-link" href="{{ '/tags/index.html' | relative_url }}">返回标签页</a></span>
-        </div>
-      `;
+      copy.textContent = `当前展示标签 #${tagInfo.name} 下的全部关联文章。`;
+      count.innerHTML = `<strong>${tagInfo.count}</strong> 篇文章`;
+      state.innerHTML = '';
 
-      list.innerHTML = tagInfo.posts.map(post => {
-        const categories = Array.isArray(post.categories) && post.categories.length ? `<span>${post.categories.join(' / ')}</span>` : '';
-        const cover = post.cover_image ? `
-          <a class="feed-cover-link" href="${post.url}">
-            <img class="feed-cover" src="${post.cover_image}" alt="${post.title}">
-          </a>
-        ` : '';
-        const tags = Array.isArray(post.tags) ? post.tags.map(tag => `
-          <a class="chip" href="${tagHref(tag)}">#${tag}</a>
-        `).join('') : '';
+      list.innerHTML = tagInfo.posts.map((post) => {
+        const categories = Array.isArray(post.categories) && post.categories.length
+          ? `<span>${escapeHtml(post.categories.join(' / '))}</span>`
+          : '';
+        const readTime = post.read_time
+          ? `<span class="home-meta-readtime">${escapeHtml(post.read_time)}</span>`
+          : '';
+        const cover = post.cover_image
+          ? `<a class="home-feed-cover" href="${post.url}" tabindex="-1" aria-hidden="true"><img src="${post.cover_image}" alt="" loading="lazy" width="480" height="270"></a>`
+          : '';
+        const tags = Array.isArray(post.tags)
+          ? post.tags.slice(0, 4).map((tag) => `<a class="inline-tag-link" href="${tagHref(tag)}">#${escapeHtml(tag)}</a>`).join('')
+          : '';
 
         return `
-          <article class="feed-card">
-            <div class="feed-meta">
-              <span>${post.date}</span>
-              ${categories}
+          <article class="home-feed-card archive-feed-card${post.cover_image ? '' : ' archive-feed-card-no-cover'}">
+            <div class="home-feed-copy archive-feed-copy">
+              <div class="feed-meta">
+                <time>${escapeHtml(post.date)}</time>
+                ${categories}
+                ${readTime}
+              </div>
+              <h2><a href="${post.url}">${escapeHtml(post.title)}</a></h2>
+              <p class="feed-excerpt">${escapeHtml(post.excerpt)}</p>
+              <div class="home-feed-tags">
+                ${tags}
+                <a class="home-read-link" href="${post.url}">阅读全文 <span aria-hidden="true">→</span></a>
+              </div>
             </div>
-            <h2><a href="${post.url}">${post.title}</a></h2>
             ${cover}
-            <p class="feed-excerpt">${post.excerpt}</p>
-            <div class="feed-footer">
-              <div class="chip-row">${tags}</div>
-              <a class="read-link" href="${post.url}">阅读全文</a>
-            </div>
           </article>
         `;
       }).join('');
@@ -90,9 +98,9 @@ permalink: /tags/result.html
     }
 
     fetch('{{ "/tag-index.json" | relative_url }}')
-      .then(res => res.json())
-      .then(data => {
-        const match = data.find(item => item.name === selectedTag);
+      .then((res) => res.json())
+      .then((data) => {
+        const match = data.find((item) => item.name === selectedTag);
         if (!match) {
           renderEmpty(`没有找到标签“${selectedTag}”对应的文章。`, `当前文章集中不存在标签“${selectedTag}”。`);
           return;
