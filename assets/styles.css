@@ -62,35 +62,40 @@ img {
   min-height: 100vh;
 }
 
+.liquid-glass-svg {
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
 .topbar {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(248, 250, 253, 0.72);
-  -webkit-backdrop-filter: blur(20px) saturate(170%);
-  backdrop-filter: blur(20px) saturate(170%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.78);
-  box-shadow: 0 1px 0 rgba(32, 54, 74, 0.05);
+  padding: 12px 0;
+  background: transparent;
+  border-bottom: 0;
+  box-shadow: none;
+  pointer-events: none;
 }
 
 .topbar-immersive {
   position: fixed;
+  top: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(180deg, rgba(10, 20, 32, 0.44) 0%, rgba(10, 20, 32, 0.14) 100%);
-  -webkit-backdrop-filter: blur(14px) saturate(145%);
-  backdrop-filter: blur(14px) saturate(145%);
-  border-bottom-color: rgba(255, 255, 255, 0.08);
+  padding: 12px 0;
+  background: transparent;
+  border-bottom: 0;
   box-shadow: none;
-  transition: background 280ms ease, box-shadow 280ms ease, border-color 280ms ease, -webkit-backdrop-filter 280ms ease, backdrop-filter 280ms ease;
+  pointer-events: none;
 }
 
 .topbar-immersive.is-scrolled {
-  background: rgba(248, 250, 253, 0.76);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  backdrop-filter: blur(22px) saturate(180%);
-  box-shadow: 0 8px 28px rgba(20, 40, 60, 0.07);
-  border-bottom-color: rgba(220, 228, 237, 0.85);
+  background: transparent;
+  border-bottom: 0;
+  box-shadow: none;
 }
 
 .topbar-inner,
@@ -104,7 +109,48 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  min-height: 66px;
+  min-height: 46px;
+}
+
+/* Shared Apple Liquid Glass floating pill material */
+.site-title,
+.topnav {
+  pointer-events: auto;
+  position: relative;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(16, 30, 46, 0.34) 0%, rgba(16, 30, 46, 0.2) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.44),
+    inset 0 -1px 2px rgba(4, 12, 22, 0.3),
+    inset 1px 0 1px rgba(255, 255, 255, 0.16),
+    inset -1px 0 1px rgba(255, 255, 255, 0.12),
+    0 10px 28px rgba(4, 12, 22, 0.24),
+    0 2px 6px rgba(4, 12, 22, 0.14);
+  -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.06);
+  backdrop-filter: blur(22px) saturate(190%) brightness(1.06);
+  transition: background 280ms ease, border-color 280ms ease, box-shadow 280ms ease, color 240ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Real SVG optical convex-rim refraction on desktop Chromium */
+.has-svg-liquid-glass .site-title,
+.has-svg-liquid-glass .topnav,
+.has-svg-liquid-glass .post-toc-trigger {
+  -webkit-backdrop-filter: url(#liquid-glass-refract) blur(2.5px) saturate(185%) brightness(1.06);
+  backdrop-filter: url(#liquid-glass-refract) blur(2.5px) saturate(185%) brightness(1.06);
+}
+
+.has-svg-liquid-glass .topbar-immersive:not(.is-scrolled) .site-title,
+.has-svg-liquid-glass .topbar-immersive:not(.is-scrolled) .topnav {
+  background: linear-gradient(180deg, rgba(14, 28, 44, 0.22) 0%, rgba(14, 28, 44, 0.12) 100%);
+}
+
+.has-svg-liquid-glass .topbar:not(.topbar-immersive) .site-title,
+.has-svg-liquid-glass .topbar:not(.topbar-immersive) .topnav,
+.has-svg-liquid-glass .topbar-immersive.is-scrolled .site-title,
+.has-svg-liquid-glass .topbar-immersive.is-scrolled .topnav,
+.has-svg-liquid-glass .post-toc-trigger {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, rgba(242, 248, 255, 0.28) 100%);
 }
 
 .site-title {
@@ -113,11 +159,18 @@ img {
   flex-wrap: nowrap;
   align-items: center;
   gap: 9px;
+  padding: 5px 16px 5px 6px;
   white-space: nowrap;
-  font-size: 1.12rem;
+  font-size: 1.04rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  color: #f7fbff;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(4, 14, 26, 0.28);
+}
+
+.site-title:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.42);
 }
 
 .site-title .site-logo {
@@ -125,30 +178,18 @@ img {
   width: 32px;
   height: 32px;
   flex: 0 0 32px;
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 999px;
   object-fit: cover;
-  box-shadow: 0 4px 12px rgba(6, 22, 38, 0.22);
+  box-shadow: 0 3px 10px rgba(6, 22, 38, 0.22);
 }
 
-/* Apple-inspired Liquid Glass floating navigation capsule */
 .topnav {
-  position: relative;
   display: inline-flex;
   flex-wrap: nowrap;
   align-items: center;
   gap: 2px;
   padding: 4px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.06) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow:
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.34),
-    inset 0 -1px 1px rgba(4, 14, 26, 0.2),
-    0 10px 26px rgba(4, 12, 22, 0.24);
-  -webkit-backdrop-filter: blur(22px) saturate(185%);
-  backdrop-filter: blur(22px) saturate(185%);
-  transition: background 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
 }
 
 .nav-glass-indicator {
@@ -160,13 +201,13 @@ img {
   pointer-events: none;
   opacity: 0;
   background:
-    radial-gradient(110% 130% at var(--glass-mx, 50%) 0%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.12) 52%, rgba(255, 255, 255, 0.05) 100%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.1) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.36);
+    radial-gradient(110% 130% at var(--glass-mx, 50%) 0%, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.16) 55%, rgba(255, 255, 255, 0.06) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.1) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.44);
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.62),
-    inset 0 -1px 1px rgba(10, 24, 40, 0.16),
-    0 4px 14px rgba(5, 16, 28, 0.24);
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.7),
+    inset 0 -1px 1px rgba(10, 24, 40, 0.18),
+    0 4px 14px rgba(5, 16, 28, 0.22);
   will-change: transform, width, height, opacity;
   transition:
     transform 420ms cubic-bezier(0.22, 1.15, 0.36, 1),
@@ -190,9 +231,10 @@ img {
 .topnav button {
   position: relative;
   z-index: 1;
-  color: rgba(236, 244, 252, 0.86);
+  color: rgba(244, 249, 255, 0.9);
   font-size: 0.9rem;
   font-weight: 500;
+  text-shadow: 0 1px 2px rgba(4, 14, 26, 0.24);
   background: transparent;
   border: 0;
   min-width: 38px;
@@ -220,34 +262,45 @@ img {
 .topnav:not(.has-glass-indicator) a.is-active,
 .topnav:not(.has-glass-indicator) a:hover,
 .topnav:not(.has-glass-indicator) button:hover {
-  background: rgba(255, 255, 255, 0.18);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38);
 }
 
-/* Light Liquid Glass mode (scrolled or non-immersive pages) */
+/* Light Liquid Glass mode (scrolled past hero or non-immersive pages) */
+.topbar:not(.topbar-immersive) .site-title,
+.topbar:not(.topbar-immersive) .topnav,
+.topbar-immersive.is-scrolled .site-title,
+.topbar-immersive.is-scrolled .topnav {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.68) 0%, rgba(244, 248, 254, 0.54) 100%);
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    inset 0 -1px 2px rgba(24, 48, 76, 0.07),
+    inset 1px 0 1px rgba(255, 255, 255, 0.72),
+    inset -1px 0 1px rgba(255, 255, 255, 0.6),
+    0 10px 28px rgba(18, 40, 68, 0.1),
+    0 2px 6px rgba(18, 40, 68, 0.05);
+}
+
 .topbar:not(.topbar-immersive) .site-title,
 .topbar-immersive.is-scrolled .site-title {
-  color: #203a53;
+  color: #1c354e;
+  text-shadow: none;
 }
 
-.topbar:not(.topbar-immersive) .topnav,
-.topbar-immersive.is-scrolled .topnav {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.64) 0%, rgba(241, 246, 252, 0.54) 100%);
-  border-color: rgba(255, 255, 255, 0.88);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.96),
-    inset 0 -1px 1px rgba(32, 54, 74, 0.04),
-    0 6px 20px rgba(24, 48, 76, 0.08),
-    0 1px 2px rgba(24, 48, 76, 0.05);
+.topbar:not(.topbar-immersive) .site-title .site-logo,
+.topbar-immersive.is-scrolled .site-title .site-logo {
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 8px rgba(24, 48, 76, 0.14);
 }
 
 .topbar:not(.topbar-immersive) .nav-glass-indicator,
 .topbar-immersive.is-scrolled .nav-glass-indicator {
   background:
-    radial-gradient(110% 130% at var(--glass-mx, 50%) 0%, rgba(255, 255, 255, 0.98) 0%, rgba(235, 245, 255, 0.82) 60%, rgba(224, 238, 252, 0.72) 100%);
-  border-color: rgba(255, 255, 255, 0.95);
+    radial-gradient(110% 130% at var(--glass-mx, 50%) 0%, rgba(255, 255, 255, 0.98) 0%, rgba(235, 245, 255, 0.84) 60%, rgba(224, 238, 252, 0.72) 100%);
+  border-color: rgba(255, 255, 255, 0.98);
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 1),
+    inset 0 1.5px 1px rgba(255, 255, 255, 1),
     inset 0 -1px 1px rgba(40, 83, 120, 0.08),
     0 4px 14px rgba(35, 72, 110, 0.12),
     0 1px 3px rgba(35, 72, 110, 0.08);
@@ -257,7 +310,8 @@ img {
 .topbar:not(.topbar-immersive) .topnav button,
 .topbar-immersive.is-scrolled .topnav a,
 .topbar-immersive.is-scrolled .topnav button {
-  color: #4f6378;
+  color: #3f556b;
+  text-shadow: none;
 }
 
 .topbar:not(.topbar-immersive) .topnav a:hover,
@@ -266,14 +320,14 @@ img {
 .topbar-immersive.is-scrolled .topnav a:hover,
 .topbar-immersive.is-scrolled .topnav a.is-active,
 .topbar-immersive.is-scrolled .topnav button:hover {
-  color: #1c4e80;
+  color: #194b7d;
 }
 
 .topbar:not(.topbar-immersive) .topnav:not(.has-glass-indicator) a.is-active,
 .topbar:not(.topbar-immersive) .topnav:not(.has-glass-indicator) a:hover,
 .topbar-immersive.is-scrolled .topnav:not(.has-glass-indicator) a.is-active,
 .topbar-immersive.is-scrolled .topnav:not(.has-glass-indicator) a:hover {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.88);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 3px 10px rgba(40, 83, 120, 0.08);
 }
 
@@ -292,7 +346,7 @@ img {
   display: inline-flex;
   width: 15px;
   height: 15px;
-  opacity: 0.88;
+  opacity: 0.9;
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
 }
 
@@ -3259,31 +3313,41 @@ input:focus-visible {
 
 @media (max-width: 760px) {
   .topbar {
-    position: static;
+    position: sticky;
+    top: 0;
+    padding: 8px 0;
+    background: transparent;
   }
 
   .topbar-immersive {
     position: fixed;
+    padding: 8px 0;
+    background: transparent;
+  }
+
+  .topbar-immersive.is-scrolled {
+    background: transparent;
   }
 
   .topbar-inner {
     flex-direction: column;
     align-items: stretch;
-    gap: 2px;
+    gap: 8px;
     min-height: 0;
-    padding: 7px 0 5px;
+    padding: 0;
   }
 
   .site-title {
     align-self: flex-start;
-    font-size: 0.98rem;
+    padding: 4px 12px 4px 5px;
+    font-size: 0.94rem;
   }
 
   .site-title .site-logo {
-    width: 28px;
-    height: 28px;
-    flex-basis: 28px;
-    border-radius: 8px;
+    width: 26px;
+    height: 26px;
+    flex-basis: 26px;
+    border-radius: 999px;
   }
 
   .topnav {
@@ -3292,11 +3356,11 @@ input:focus-visible {
     justify-content: space-between;
     gap: 0;
     padding: 3px;
-    border-radius: 16px;
+    border-radius: 18px;
   }
 
   .nav-glass-indicator {
-    border-radius: 13px;
+    border-radius: 15px;
   }
 
   .topnav a,
@@ -3306,7 +3370,7 @@ input:focus-visible {
     min-height: 40px;
     gap: 0;
     padding: 0 2px;
-    border-radius: 13px;
+    border-radius: 15px;
     font-size: 0.7rem;
     white-space: nowrap;
   }
@@ -3323,14 +3387,6 @@ input:focus-visible {
   .nav-icon {
     width: 15px;
     height: 15px;
-  }
-
-  .topbar-immersive {
-    background: rgba(17, 31, 46, 0.4);
-  }
-
-  .topbar-immersive.is-scrolled {
-    background: rgba(250, 252, 255, 0.78);
   }
 
   .page-layout,
