@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ '/assets/styles.css?v=20261219e' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/styles.css?v=20261219f' | relative_url }}">
   <script>
     window.MathJax = {
       tex: {
@@ -205,10 +205,13 @@
         }
       };
 
+      const getTargetActive = () => nav.querySelector('.search-trigger.is-active') || activeItem;
+
       const resetToActive = () => {
         nav.classList.remove('is-hovering');
-        if (activeItem) {
-          moveTo(activeItem, true);
+        const currentActive = getTargetActive();
+        if (currentActive) {
+          moveTo(currentActive, true);
         } else {
           indicator.classList.remove('is-visible');
         }
@@ -240,9 +243,10 @@
         if (!nav.contains(event.relatedTarget)) resetToActive();
       });
 
-      window.addEventListener('resize', () => moveTo(activeItem, false));
+      window.addEventListener('nav-indicator-sync', resetToActive);
+      window.addEventListener('resize', () => moveTo(getTargetActive(), false));
       if (document.fonts?.ready) {
-        document.fonts.ready.then(() => moveTo(activeItem, false));
+        document.fonts.ready.then(() => moveTo(getTargetActive(), false));
       }
     })();
   </script>
@@ -268,14 +272,13 @@
             const data = imgData.data;
             const halfW = w / 2;
             const halfH = h / 2;
-            const radius = halfH;
-            const innerHalfW = halfW - radius;
-            const bevel = 14;
+            const radius = 18;
+            const bevel = 11;
 
             const sdf = (px, py) => {
-              const ax = Math.max(Math.abs(px - halfW) - innerHalfW, 0);
-              const ay = Math.abs(py - halfH);
-              return Math.hypot(ax, ay) - radius;
+              const qx = Math.abs(px - halfW) - (halfW - radius);
+              const qy = Math.abs(py - halfH) - (halfH - radius);
+              return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - radius;
             };
 
             for (let y = 0; y < h; y++) {
@@ -408,10 +411,15 @@
         overlay.hidden = false;
         trigger.setAttribute('aria-expanded', 'true');
         trigger.classList.add('is-active');
+        window.dispatchEvent(new Event('nav-indicator-sync'));
         loadIndex();
         requestAnimationFrame(() => {
           overlay.classList.add('is-open');
-          input.focus();
+          try {
+            input.focus({ preventScroll: true });
+          } catch {
+            input.focus();
+          }
         });
       };
 
@@ -420,6 +428,7 @@
         overlay.classList.remove('is-open');
         trigger.setAttribute('aria-expanded', 'false');
         trigger.classList.remove('is-active');
+        window.dispatchEvent(new Event('nav-indicator-sync'));
         results.hidden = true;
         results.innerHTML = '';
         input.value = '';
@@ -427,10 +436,17 @@
           overlay.hidden = true;
           hideTimer = null;
         }, 220);
-        if (returnFocus) trigger.focus();
+        if (returnFocus) {
+          try {
+            trigger.focus({ preventScroll: true });
+          } catch {
+            trigger.focus();
+          }
+        }
       };
 
       trigger.addEventListener('click', (event) => {
+        event.preventDefault();
         event.stopPropagation();
         if (isOpen()) {
           closeSearch(false);

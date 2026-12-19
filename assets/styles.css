@@ -104,7 +104,7 @@ img {
   margin: 0 auto;
 }
 
-/* Single unified Apple Liquid Glass floating bar */
+/* Single unified Apple Liquid Glass floating bar (concentric R-corners) */
 .topbar-inner {
   pointer-events: auto;
   position: relative;
@@ -113,8 +113,8 @@ img {
   justify-content: space-between;
   gap: 16px;
   min-height: 50px;
-  padding: 5px 6px 5px 10px;
-  border-radius: 999px;
+  padding: 6px 8px 6px 10px;
+  border-radius: 18px;
   background: linear-gradient(180deg, rgba(16, 30, 46, 0.34) 0%, rgba(16, 30, 46, 0.2) 100%);
   border: 1px solid rgba(255, 255, 255, 0.28);
   box-shadow:
@@ -159,7 +159,7 @@ img {
   align-items: center;
   gap: 9px;
   padding: 3px 10px 3px 3px;
-  border-radius: 999px;
+  border-radius: 11px;
   white-space: nowrap;
   font-size: 1.04rem;
   font-weight: 700;
@@ -179,7 +179,7 @@ img {
   height: 32px;
   flex: 0 0 32px;
   border: 1px solid rgba(255, 255, 255, 0.42);
-  border-radius: 999px;
+  border-radius: 10px;
   object-fit: cover;
   box-shadow: 0 3px 10px rgba(6, 22, 38, 0.22);
 }
@@ -198,7 +198,7 @@ img {
   top: 0;
   left: 0;
   z-index: 0;
-  border-radius: 999px;
+  border-radius: 12px;
   pointer-events: none;
   opacity: 0;
   background:
@@ -242,7 +242,7 @@ img {
   min-height: 36px;
   justify-content: center;
   padding: 0 14px;
-  border-radius: 999px;
+  border-radius: 12px;
   cursor: pointer;
   transition: color 200ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1326,18 +1326,21 @@ input:focus-visible {
   color: var(--muted);
 }
 
-/* Inline Floating Apple Liquid Glass Search Pill */
+/* Inline Floating Apple Liquid Glass Search Box (Right-aligned under search icon) */
 .search-overlay {
   position: absolute;
-  top: 100%;
+  top: calc(100% - 4px);
   left: 0;
   right: 0;
   z-index: 30;
-  padding: 2px 16px 0;
+  width: min(var(--content-width), calc(100% - 32px));
+  margin: 0 auto;
+  display: flex;
+  justify-content: flex-end;
   pointer-events: none;
   opacity: 0;
-  transform: translateY(-10px) scale(0.96);
-  transform-origin: top center;
+  transform: translateY(-8px) scale(0.96);
+  transform-origin: top right;
   transition: opacity 200ms ease, transform 280ms cubic-bezier(0.22, 1.08, 0.36, 1);
 }
 
@@ -1351,18 +1354,18 @@ input:focus-visible {
 }
 
 .search-inline-wrap {
-  width: min(560px, 100%);
-  margin: 0 auto;
+  width: min(360px, 100%);
+  margin: 0;
   pointer-events: auto;
 }
 
 .search-glass-pill {
   display: flex;
   align-items: center;
-  gap: 10px;
-  height: 52px;
-  padding: 0 10px 0 18px;
-  border-radius: 999px;
+  gap: 9px;
+  height: 46px;
+  padding: 0 8px 0 14px;
+  border-radius: 15px;
   background: linear-gradient(180deg, rgba(16, 30, 46, 0.36) 0%, rgba(16, 30, 46, 0.22) 100%);
   border: 1px solid rgba(255, 255, 255, 0.32);
   box-shadow:
@@ -1391,8 +1394,8 @@ input:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 19px;
-  height: 19px;
+  width: 17px;
+  height: 17px;
   flex-shrink: 0;
   color: rgba(244, 249, 255, 0.88);
 }
@@ -1410,7 +1413,7 @@ input:focus-visible {
   background: transparent;
   color: #ffffff;
   font: inherit;
-  font-size: 0.98rem;
+  font-size: 0.92rem;
   caret-color: #7dd3fc;
   text-shadow: 0 1px 2px rgba(4, 14, 26, 0.26);
 }
@@ -1433,11 +1436,11 @@ input:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   flex-shrink: 0;
   border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 999px;
+  border-radius: 9px;
   background: rgba(255, 255, 255, 0.12);
   color: rgba(244, 249, 255, 0.9);
   cursor: pointer;
@@ -1509,13 +1512,13 @@ input:focus-visible {
 
 /* Search Dropdown Results Popover */
 .search-results-popover {
-  margin-top: 10px;
-  max-height: min(62vh, 440px);
+  margin-top: 8px;
+  max-height: min(60vh, 420px);
   overflow-y: auto;
-  padding: 8px;
-  border-radius: 22px;
+  padding: 6px;
+  border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.9);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(246, 250, 255, 0.85) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(246, 250, 255, 0.88) 100%);
   box-shadow:
     inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
     0 20px 44px rgba(12, 28, 48, 0.18),
@@ -1523,7 +1526,7 @@ input:focus-visible {
   -webkit-backdrop-filter: blur(26px) saturate(190%);
   backdrop-filter: blur(26px) saturate(190%);
   display: grid;
-  gap: 4px;
+  gap: 3px;
 }
 
 .search-results-popover[hidden] {
@@ -1532,17 +1535,17 @@ input:focus-visible {
 
 .search-popover-empty {
   margin: 0;
-  padding: 16px 14px;
+  padding: 14px 12px;
   text-align: center;
   color: #53677a;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
 .search-popover-item {
   display: grid;
   gap: 3px;
-  padding: 11px 14px;
-  border-radius: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
   color: #1b3044;
   transition: background 150ms ease, transform 150ms ease;
 }
@@ -1631,7 +1634,7 @@ input:focus-visible {
   max-height: calc(100vh - var(--topbar-height) - 28px);
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 22px;
+  border-radius: 18px;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(244, 248, 254, 0.78) 100%);
   box-shadow:
     inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
@@ -1712,7 +1715,7 @@ input:focus-visible {
   height: 28px;
   padding: 0;
   border: 1px solid rgba(32, 54, 74, 0.08);
-  border-radius: 999px;
+  border-radius: 9px;
   background: rgba(255, 255, 255, 0.65);
   color: #53677a;
   cursor: pointer;
@@ -1851,7 +1854,7 @@ input:focus-visible {
   transform: rotate(-45deg);
 }
 
-/* Floating Liquid Glass TOC trigger pill (same anchor as expanded sheet) */
+/* Floating Liquid Glass TOC trigger button (concentric R-corner) */
 .post-toc-trigger {
   position: fixed;
   top: calc(var(--topbar-height) + 12px);
@@ -1862,9 +1865,9 @@ input:focus-visible {
   justify-content: center;
   gap: 7px;
   min-height: 38px;
-  padding: 0 15px 0 13px;
+  padding: 0 14px 0 12px;
   border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 999px;
+  border-radius: 12px;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.68) 0%, rgba(244, 248, 254, 0.54) 100%);
   box-shadow:
     inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
@@ -3657,7 +3660,11 @@ input:focus-visible {
     gap: 4px;
     min-height: 0;
     padding: 7px 8px 5px;
-    border-radius: 22px;
+    border-radius: 16px;
+  }
+
+  .search-overlay {
+    width: calc(100% - 20px);
   }
 
   .site-title {
@@ -3670,7 +3677,7 @@ input:focus-visible {
     width: 26px;
     height: 26px;
     flex-basis: 26px;
-    border-radius: 999px;
+    border-radius: 8px;
   }
 
   .topnav {
@@ -3682,7 +3689,7 @@ input:focus-visible {
   }
 
   .nav-glass-indicator {
-    border-radius: 15px;
+    border-radius: 10px;
   }
 
   .topnav a,
@@ -3692,7 +3699,7 @@ input:focus-visible {
     min-height: 40px;
     gap: 0;
     padding: 0 2px;
-    border-radius: 15px;
+    border-radius: 10px;
     font-size: 0.7rem;
     white-space: nowrap;
   }
