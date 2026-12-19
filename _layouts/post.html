@@ -1,6 +1,10 @@
 ---
 layout: default
 ---
+<div class="post-reading-progress" aria-hidden="true">
+  <div id="post-reading-progress-bar" class="post-reading-progress-bar"></div>
+</div>
+
 <article class="post-article">
   {% if page.cover_image %}
   <section class="post-hero" style="background-image: linear-gradient(180deg, rgba(17, 29, 43, 0.42), rgba(17, 29, 43, 0.62)), url('{{ page.cover_image | relative_url }}');">
@@ -52,7 +56,7 @@ layout: default
 
   <aside id="post-toc" class="post-toc" hidden aria-label="文章目录">
     <div class="post-toc-inner">
-      <p class="post-toc-kicker">目录</p>
+      <p class="post-toc-kicker">CONTENTS · 目录</p>
       <nav id="post-toc-nav" class="post-toc-nav"></nav>
     </div>
   </aside>
@@ -64,10 +68,21 @@ layout: default
       {{ content }}
     </div>
 
+    {% if page.tags.size > 0 %}
+    <div class="post-tags-footer" aria-label="文章标签">
+      <span class="post-tags-label">标签</span>
+      <div class="post-tags-list">
+        {% for tag in page.tags %}
+        <a class="post-tag-pill" href="{{ '/tags/result.html' | relative_url }}?tag={{ tag | uri_escape }}">#{{ tag }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
     {% if site.giscus.enabled and site.giscus.repo_id != "" and site.giscus.category_id != "" %}
     <section class="post-engagement" aria-labelledby="post-engagement-title">
       <div class="post-engagement-heading">
-        <p class="section-kicker">参与讨论</p>
+        <p class="section-kicker">DISCUSSION</p>
         <h2 id="post-engagement-title">评论与点赞</h2>
       </div>
       <div class="giscus"></div>
@@ -91,11 +106,192 @@ layout: default
     {% endif %}
 
     <div class="post-actions">
-      <a class="read-link" href="{{ '/blog/index.html' | relative_url }}">返回分类</a>
-      <a class="read-link" href="{{ '/' | relative_url }}">返回首页</a>
+      <a class="read-link" href="{{ '/blog/index.html' | relative_url }}">← 返回分类</a>
+      <a class="read-link" href="{{ '/' | relative_url }}">返回首页 →</a>
     </div>
   </div>
 </article>
+
+<div id="post-lightbox" class="post-lightbox" hidden role="dialog" aria-modal="true" aria-label="图片放大预览">
+  <button id="post-lightbox-close" class="post-lightbox-close" type="button" aria-label="关闭预览">×</button>
+  <figure class="post-lightbox-figure">
+    <img id="post-lightbox-img" src="" alt="">
+    <figcaption id="post-lightbox-caption" class="post-lightbox-caption" hidden></figcaption>
+  </figure>
+</div>
+
+<script>
+  (() => {
+    const content = document.querySelector('.post-content');
+    const progressBar = document.getElementById('post-reading-progress-bar');
+
+    // 1. Reading progress bar
+    if (progressBar) {
+      let progressTicking = false;
+      const syncProgress = () => {
+        progressTicking = false;
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      };
+      const onScroll = () => {
+        if (progressTicking) return;
+        progressTicking = true;
+        requestAnimationFrame(syncProgress);
+      };
+      syncProgress();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+    }
+
+    if (!content) return;
+
+    // 2. Wrap tables for clean horizontal scrolling
+    content.querySelectorAll('table').forEach((table) => {
+      if (table.closest('.post-table-wrap')) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'post-table-wrap';
+      table.parentNode.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    });
+
+    // 3. Code block header with language badge + one-click copy
+    const langLabels = {
+      cpp: 'C++', 'c++': 'C++', c: 'C', h: 'C/C++',
+      py: 'Python', python: 'Python',
+      sh: 'Shell', bash: 'Bash', shell: 'Shell', zsh: 'Shell', console: 'Terminal',
+      v: 'Verilog', verilog: 'Verilog', sv: 'SystemVerilog', systemverilog: 'SystemVerilog',
+      scala: 'Scala', chisel: 'Chisel', java: 'Java',
+      js: 'JavaScript', javascript: 'JavaScript', ts: 'TypeScript', typescript: 'TypeScript',
+      json: 'JSON', yaml: 'YAML', yml: 'YAML', toml: 'TOML', xml: 'XML', html: 'HTML', css: 'CSS',
+      md: 'Markdown', markdown: 'Markdown', cmake: 'CMake', makefile: 'Makefile', make: 'Makefile',
+      asm: 'Assembly', riscv: 'RISC-V ASM', cuda: 'CUDA', cu: 'CUDA', tcl: 'Tcl', sql: 'SQL',
+      plaintext: 'Text', text: 'Text'
+    };
+
+    const detectLanguage = (container, pre) => {
+      const candidates = [
+        container.className,
+        pre.className,
+        pre.querySelector('code')?.className || ''
+      ].join(' ');
+      const match = candidates.match(/language-([a-z0-9_+-]+)/i);
+      if (!match) return 'Code';
+      const raw = match[1].toLowerCase();
+      return langLabels[raw] || raw.toUpperCase();
+    };
+
+    content.querySelectorAll('pre').forEach((pre) => {
+      if (pre.closest('.post-code-block')) return;
+      const highlightWrap = pre.closest('.highlighter-rouge') || pre.closest('.highlight');
+      const target = highlightWrap || pre;
+      if (target.closest('.post-code-block')) return;
+
+      const block = document.createElement('div');
+      block.className = 'post-code-block';
+
+      const header = document.createElement('div');
+      header.className = 'post-code-header';
+
+      const lang = document.createElement('span');
+      lang.className = 'post-code-lang';
+      lang.textContent = detectLanguage(target, pre);
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'post-code-copy';
+      copyBtn.textContent = '复制';
+      copyBtn.setAttribute('aria-label', '复制代码');
+
+      copyBtn.addEventListener('click', async () => {
+        const codeText = pre.querySelector('code')?.innerText ?? pre.innerText;
+        try {
+          await navigator.clipboard.writeText(codeText);
+          copyBtn.textContent = '已复制';
+          copyBtn.classList.add('is-copied');
+          window.setTimeout(() => {
+            copyBtn.textContent = '复制';
+            copyBtn.classList.remove('is-copied');
+          }, 1800);
+        } catch {
+          copyBtn.textContent = '复制失败';
+          window.setTimeout(() => { copyBtn.textContent = '复制'; }, 1800);
+        }
+      });
+
+      header.append(lang, copyBtn);
+      target.parentNode.insertBefore(block, target);
+      block.append(header, target);
+    });
+
+    // 4. Academic figure framing + auto-caption for meaningful alt text + lightbox
+    const isGenericAlt = (alt) => {
+      if (!alt) return true;
+      const trimmed = alt.trim();
+      if (!trimmed) return true;
+      return /^(image[-_\s]?\d+|img[-_\s]?\d+|screenshot.*|屏幕截图.*|图片\s*\d*|figure\s*\d*|cover|unnamed|pasted image.*|gemini_generated.*)$/i.test(trimmed);
+    };
+
+    const lightbox = document.getElementById('post-lightbox');
+    const lightboxImg = document.getElementById('post-lightbox-img');
+    const lightboxCaption = document.getElementById('post-lightbox-caption');
+    const lightboxClose = document.getElementById('post-lightbox-close');
+
+    const openLightbox = (img, captionText) => {
+      if (!lightbox || !lightboxImg) return;
+      lightboxImg.src = img.currentSrc || img.src;
+      lightboxImg.alt = img.alt || '';
+      if (lightboxCaption) {
+        if (captionText) {
+          lightboxCaption.textContent = captionText;
+          lightboxCaption.hidden = false;
+        } else {
+          lightboxCaption.hidden = true;
+        }
+      }
+      lightbox.hidden = false;
+      document.body.classList.add('lightbox-open');
+      lightboxClose?.focus();
+    };
+
+    const closeLightbox = () => {
+      if (!lightbox || lightbox.hidden) return;
+      lightbox.hidden = true;
+      document.body.classList.remove('lightbox-open');
+    };
+
+    lightbox?.addEventListener('click', (event) => {
+      if (event.target === lightbox || event.target === lightboxClose) closeLightbox();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && lightbox && !lightbox.hidden) closeLightbox();
+    });
+
+    content.querySelectorAll('img').forEach((img) => {
+      const parent = img.parentElement;
+      const altText = (img.getAttribute('alt') || '').trim();
+      const captionText = isGenericAlt(altText) ? '' : altText;
+
+      if (parent && parent.tagName === 'P' && parent.childNodes.length === 1) {
+        const figure = document.createElement('figure');
+        figure.className = 'post-figure';
+        parent.parentNode.insertBefore(figure, parent);
+        figure.appendChild(img);
+        if (captionText) {
+          const cap = document.createElement('figcaption');
+          cap.className = 'post-figcaption';
+          cap.textContent = captionText;
+          figure.appendChild(cap);
+        }
+        parent.remove();
+      }
+
+      img.classList.add('post-zoomable-img');
+      img.addEventListener('click', () => openLightbox(img, captionText));
+    });
+  })();
+</script>
 
 <script>
   (() => {
