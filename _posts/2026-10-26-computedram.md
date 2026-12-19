@@ -11,6 +11,10 @@ tags:
   - DRAM
   - MICRO
   - Paper Reading
+article_kicker: PIM NOTE
+cover_image: /assets/images/computedram/image-20261026162438936.png
+word_count: 13.8k 字
+read_time: 约 36 分钟
 ---
 
 > 论文：*ComputeDRAM: In-Memory Compute Using Off-the-Shelf DRAMs*（MICRO'19）

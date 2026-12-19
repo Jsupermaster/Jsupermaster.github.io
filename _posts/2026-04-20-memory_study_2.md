@@ -11,6 +11,10 @@ tags:
   - DRAM
   - Simulator
   - Study Notes
+article_kicker: MEMORY NOTE
+cover_image: /assets/images/mem_study/Gemini_Generated_Image_cql4b1cql4b1cql4.png
+word_count: 8.0k 字
+read_time: 约 27 分钟
 ---
 
 > 参考资料：

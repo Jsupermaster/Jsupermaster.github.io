@@ -10,6 +10,10 @@ tags:
   - Computer Architecture
   - DRAM
   - Study Notes
+article_kicker: MEMORY NOTE
+cover_image: /assets/images/mem_study/image-20260411165806485.png
+word_count: 5.6k 字
+read_time: 约 19 分钟
 ---
 
 > 参考文献：

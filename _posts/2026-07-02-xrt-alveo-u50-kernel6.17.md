@@ -11,6 +11,10 @@ tags:
   - Xilinx
   - Alveo
   - Linux
+article_kicker: FPGA NOTE
+cover_image: /assets/images/alveo_u50/image-20260701223955214.png
+word_count: 约 12k 字
+read_time: 约 40 分钟
 ---
 
 ![Alveo U50 XRT kernel 6.17 cover](/assets/images/alveo_u50/image-20260701223955214.png)

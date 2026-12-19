@@ -9,6 +9,10 @@ tags:
   - LLM
   - AI Accelerator
   - Computer Architecture
+article_kicker: AI HARDWARE NOTE
+cover_image: /assets/images/llm_inference_hardware_overview/llm-inference-hardware-hero.png
+word_count: 约 7k 字
+read_time: 约 24 分钟
 ---
 
 ## 摘要

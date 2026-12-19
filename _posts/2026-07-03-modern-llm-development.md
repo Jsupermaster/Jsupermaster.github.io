@@ -8,6 +8,10 @@ home_category: essay-comments
 tags:
   - LLM
   - DNN
+article_kicker: AI ESSAY
+cover_image: /assets/images/modern_llm_development/image-20260703140329177.png
+word_count: 约 8k 字
+read_time: 约 28 分钟
 ---
 
 ## 摘要

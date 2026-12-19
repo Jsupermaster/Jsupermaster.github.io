@@ -10,6 +10,10 @@ tags:
   - DNN
   - AI Accelerator
   - Book Notes
+article_kicker: BOOK NOTE
+cover_image: /assets/images/efficient_processing_dnn/cover.png
+word_count: 约 5.7k 字
+read_time: 约 15 分钟
 ---
 
 > **书籍：** *Efficient Processing of Deep Neural Networks*，Vivienne Sze、Yu-Hsin Chen、Tien-Ju Yang、Joel Emer 著，Morgan & Claypool，Synthesis Lectures on Computer Architecture。
